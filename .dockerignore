@@ -5,5 +5,4 @@ articles
 tests
 __pycache__
 docs
-.do
 *.log

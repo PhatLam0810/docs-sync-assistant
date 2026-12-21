@@ -39,7 +39,7 @@ docker run -e API_KEY=... docs-sync main.py
 
 ## Daily job and logs
 
-DigitalOcean App Platform scheduled job, 08:00 Asia/Ho_Chi_Minh (`.do/app.yaml`). Secrets: `API_KEY`, `GITHUB_TOKEN` (gist scope only), `GIST_ID`.
+Render Cron Job (Docker runtime, branch `main`), schedule `0 1 * * *` UTC = 08:00 Vietnam time. Environment: `API_KEY`, `GITHUB_TOKEN` (gist scope only), `GIST_ID`. Each run appends its summary to a public gist.
 
 **Logs:** https://gist.github.com/PhatLam0810/9d9e45d885a0e9565981f3c2eadfbd45
 
