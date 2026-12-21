@@ -43,11 +43,12 @@ Render Cron Job (Docker runtime, branch `main`), schedule `0 1 * * *` UTC = 08:0
 
 **Logs:** https://gist.github.com/PhatLam0810/9d9e45d885a0e9565981f3c2eadfbd45
 
-| Local run (2026-12-21) | added | updated | skipped | failed | chunks (est.) |
+| Run (2026-12-21) | added | updated | skipped | failed | chunks (est.) |
 |---|---|---|---|---|---|
 | Smoke test, 3 articles | 3 | 0 | 0 | 0 | 18 |
 | Full load, 399 articles | 396 | 0 | 3 | 0 | 1124 |
-| Rerun | 0 | 0 | 399 | 0 | 0 |
+| Local rerun | 0 | 0 | 399 | 0 | 0 |
+| Render cron job, manual trigger | 0 | 0 | 399 | 0 | 0 |
 
 ## Sample answer
 
