@@ -4,15 +4,22 @@ A daily job that scrapes a Zendesk help center, converts articles to Markdown an
 
 Gemini is used because the OpenAI Assistants API named in the brief's approach has been retired.
 
-## Setup and local run
+## Try it yourself
+
+You need Python 3.11+ and your own [Gemini API key](https://aistudio.google.com/apikey). The store is created in your account.
 
 ```bash
-cp .env.sample .env        # set API_KEY (Gemini)
-pip install -r requirements-dev.txt -r requirements.txt
-python main.py             # scrape + upload the delta, then exit
-python ask.py "How do I add a YouTube video?"
-python -m pytest
+git clone https://github.com/PhatLam0810/docs-sync-assistant.git
+cd docs-sync-assistant
+python -m venv .venv
+source .venv/bin/activate          # Windows: .venv\Scripts\activate
+pip install -r requirements.txt
+cp .env.sample .env                # Windows: copy .env.sample .env, then set API_KEY
+python main.py                     # first run loads all articles (about 7 min), later runs only changes
+python ask.py "How do I add a YouTube video?"   # ask anything about OptiSigns
 ```
+
+Quick trial: set `ARTICLE_LIMIT=40` in `.env` to load fewer articles (answers cover only those).
 
 Docker (runs once, exits 0):
 
@@ -20,6 +27,8 @@ Docker (runs once, exits 0):
 docker build -t docs-sync .
 docker run -e API_KEY=... docs-sync main.py
 ```
+
+Tests: `pip install -r requirements-dev.txt && python -m pytest`
 
 ## How it works
 
