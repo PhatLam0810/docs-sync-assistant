@@ -1,0 +1,20 @@
+name: docs-sync-assistant
+region: sgp
+jobs:
+  - name: daily-sync
+    kind: SCHEDULED
+    schedule:
+      cron: "0 8 * * *"
+      time_zone: Asia/Ho_Chi_Minh
+    github:
+      repo: PhatLam0810/docs-sync-assistant
+      branch: main
+      deploy_on_push: true
+    dockerfile_path: Dockerfile
+    instance_size_slug: apps-s-1vcpu-0.5gb
+    instance_count: 1
+    envs:
+      # Set the secret values in the DigitalOcean control panel, never here.
+      - { key: API_KEY, scope: RUN_TIME, type: SECRET }
+      - { key: GITHUB_TOKEN, scope: RUN_TIME, type: SECRET }
+      - { key: GIST_ID, scope: RUN_TIME }

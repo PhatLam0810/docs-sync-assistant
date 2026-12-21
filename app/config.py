@@ -23,7 +23,7 @@ def load_config() -> Config:
         raise SystemExit("Missing API_KEY (or GEMINI_API_KEY). See .env.sample.")
     return Config(
         api_key=api_key,
-        model=os.getenv("GEMINI_MODEL") or "gemini-3.8-flash",
+        model=os.getenv("GEMINI_MODEL") or "gemini-3.6-flash",
         store_name=os.getenv("STORE_NAME") or "support-docs",
         article_limit=int(os.getenv("ARTICLE_LIMIT") or 0),
         github_token=os.getenv("GITHUB_TOKEN", ""),
