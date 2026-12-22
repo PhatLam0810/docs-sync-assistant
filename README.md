@@ -32,6 +32,8 @@ Tests: `pip install -r requirements-dev.txt && python -m pytest`
 
 ## How it works
 
+The cleaned output of the last full scrape is in [`articles/`](articles/): one `<slug>.md` per article (399 files).
+
 | File | Job |
 |---|---|
 | `app/config.py` | only reader of environment variables |
